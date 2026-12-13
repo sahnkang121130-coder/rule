@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍀 &lt;플로버라면 들어오는게 인지상정&gt; 공지사항 &amp; 경고 현황</title>
+  <!-- Tailwind CSS 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter 및 한국어 가독성 폰트 로드 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            clover: {
+              50: '#f2fbf6',
+              100: '#e0f6ea',
+              200: '#bcebd3',
+              300: '#8adab5',
+              400: '#51c290',
+              500: '#2ca672',
+              600: '#1d875b',
+              700: '#196c4b',
+              800: '#17563e',
+              900: '#144734',
+            },
+            cream: {
+              50: '#fffdf9',
+              100: '#fdf8ee',
+              200: '#f7eedc',
+            },
+            petal: {
+              50: '#fff5f7',
+              100: '#ffe4ea',
+              200: '#ffc8d6',
+              400: '#f47296',
+              500: '#e14d76',
+            },
+          },
+          boxShadow: {
+            soft: '0 8px 28px -6px rgba(25, 108, 75, 0.08), 0 2px 8px -2px rgba(20, 71, 52, 0.04)',
+            card: '0 4px 18px -4px rgba(23, 86, 62, 0.07), 0 1px 4px -1px rgba(0, 0, 0, 0.03)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(188, 235, 211, 0.45), transparent 42%),
+        radial-gradient(circle at top right, rgba(255, 228, 234, 0.42), transparent 38%),
+        #fffdf9;
+      color: #173529;
+      min-height: 100vh;
+    }
+
+    /* 부드러운 스크롤 및 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f3f8f5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #bcebd3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8adab5;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-clover-200 selection:text-clover-900">
+  <!-- 상단 고정 알림/토스트 메시지 영역 (alert 대체용) -->
+  <div
+    id="toastContainer"
+    class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"
+    aria-live="polite"
+  ></div>
+
+  <!-- 메인 앱 래퍼 -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Firebase 설정 안내 배너 (미설정 또는 연결 상태 표시) -->
+    <div
+      id="firebaseStatusBanner"
+      class="mb-4 rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-amber-50/95 border-amber-300 text-amber-950 shadow-card"
+    >
+      <div class="flex items-start sm:items-center gap-2">
+        <span id="firebaseStatusIcon" class="text-base shrink-0">⚙️</span>
+        <span id="firebaseStatusText">
+          Firebase 설정을 확인 중입니다. 코드 상단의 <strong>FIREBASE_CONFIG</strong>에 프로젝트 정보를 입력하면 모든 기기 간 실시간 동기화가 활성화됩니다.
+        </span>
+      </div>
+      <span id="firebaseSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200 shrink-0">
+        설정 대기 중
+      </span>
+    </div>
+
+    <!-- 헤더 배너 -->
+    <header class="bg-white/90 backdrop-blur border border-clover-200/80 rounded-3xl p-5 sm:p-7 shadow-soft mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-clover-100 text-clover-800 text-xs sm:text-sm font-semibold border border-clover-200">
+            <span>🍀 fromis_9 × flover</span>
+            <span class="text-clover-400">•</span>
+            <span>팬 오픈채팅방 공식 안내 &amp; 관리</span>
+          </div>
+          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-clover-900">
+            &lt;플로버라면 들어오는게 인지상정&gt;
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+            반갑습니다, 플로버 여러분! 모두가 편안하고 즐겁게 덕질할 수 있도록 채팅방 필수 미션과 규칙, 멤버별 경고 현황을 실시간으로 확인해 보세요.
+          </p>
+        </div>
+
+        <!-- 원문 보기 / 원문 복사 / 관리자 로그인 액션 버튼 -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            id="openRawModalBtn"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-cream-100 hover:bg-cream-200 text-clover-900 font-semibold text-sm border border-clover-200/90 transition active:scale-[0.99]"
+          >
+            <span>📄</span>
+            <span>공지 원문 보기</span>
+          </button>
+          <button
+            type="button"
+            id="copyRawNoticeBtn"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-clover-600 hover:bg-clover-700 text-white font-semibold text-sm shadow-sm transition active:scale-[0.99]"
+          >
+            <span>📋</span>
+            <span>원문 전체 복사</span>
+          </button>
+          <button
+            type="button"
+            id="adminAuthHeaderBtn"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm shadow-sm transition active:scale-[0.99]"
+          >
+            <span>🔐</span>
+            <span id="adminAuthHeaderLabel">관리자 로그인</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 요약 통계 카드 3종 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mt-6 pt-6 border-t border-clover-100">
+        <!-- 카드 1: 총 규칙 섹션 -->
+        <div class="rounded-2xl bg-clover-50/90 border border-clover-200/80 p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-clover-700 uppercase tracking-wider">총 공지 &amp; 규칙 섹션</p>
+            <p id="statTotalSections" class="text-2xl sm:text-3xl font-extrabold text-clover-900 mt-1">0개</p>
+            <p id="statCheckedSummary" class="text-xs text-clover-700 mt-0.5">확인 완료: 0개</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-clover-100 text-clover-700 flex items-center justify-center text-2xl">
+            🍀
+          </div>
+        </div>
+
+        <!-- 카드 2: 관리 중인 경고 멤버 수 -->
+        <div class="rounded-2xl bg-amber-50/80 border border-amber-200/80 p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-amber-800 uppercase tracking-wider">관리 중인 경고 멤버</p>
+            <p id="statWarningMembers" class="text-2xl sm:text-3xl font-extrabold text-amber-950 mt-1">0명</p>
+            <p id="statTotalWarnings" class="text-xs text-amber-800 mt-0.5">누적 경고 수: 0회</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl">
+            🟨
+          </div>
+        </div>
+
+        <!-- 카드 3: 강퇴 검토/대상 인원 -->
+        <div class="rounded-2xl bg-petal-50/90 border border-petal-200/90 p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-petal-600 uppercase tracking-wider">즉시 강퇴 검토/대상</p>
+            <p id="statBanTargets" class="text-2xl sm:text-3xl font-extrabold text-rose-900 mt-1">0명</p>
+            <p class="text-xs text-rose-700 mt-0.5">경고 3회 누적 기준</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-petal-100 text-petal-600 flex items-center justify-center text-2xl">
+            🔴
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 상단 탭 네비게이션 -->
+    <nav class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6" aria-label="메인 탭 전환">
+      <div class="inline-grid grid-cols-2 p-1.5 rounded-2xl bg-white border border-clover-200/80 shadow-card w-full sm:w-auto">
+        <button
+          type="button"
+          id="tabNoticeBtn"
+          role="tab"
+          aria-selected="true"
+          class="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition bg-clover-600 text-white shadow-sm"
+        >
+          <span>📌</span>
+          <span>공지사항 뷰어</span>
+        </button>
+        <button
+          type="button"
+          id="tabWarningBtn"
+          role="tab"
+          aria-selected="false"
+          class="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition text-clover-800 hover:bg-clover-50"
+        >
+          <span>🚨</span>
+          <span>경고 현황</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 text-xs text-slate-600 px-1">
+        <span id="roleStatusPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200">
+          <span>👀</span>
+          <span>열람 모드 (일반 방문자)</span>
+        </span>
+        <button
+          type="button"
+          id="resetChecksBtn"
+          class="text-clover-700 hover:text-clover-900 font-semibold underline underline-offset-4 transition"
+        >
+          내 공지 체크 초기화
+        </button>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+         탭 1: 공지사항 뷰어
+    ========================================================== -->
+    <main id="noticeTabPanel" class="space-y-6">
+      <!-- 검색 및 카테고리 필터 바 -->
+      <section class="bg-white/95 border border-clover-200/80 rounded-3xl p-4 sm:p-5 shadow-card space-y-4">
+        <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+          <!-- 검색 입력 -->
+          <div class="relative flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+            <input
+              type="text"
+              id="noticeSearchInput"
+              placeholder="공지·규칙 키워드 검색 (예: 30분, 공읽, 24시간, 홍보, 짤봇, 경고 3회)"
+              class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-clover-50/50 border border-clover-200 focus:bg-white focus:border-clover-500 focus:ring-2 focus:ring-clover-200 outline-none text-sm transition"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              title="검색어 지우기"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1.5 py-0.5 rounded-lg"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- 공지 확인 진행률 표시 -->
+          <div class="flex items-center justify-between md:justify-end gap-3 px-3.5 py-2 rounded-2xl bg-petal-50 border border-petal-200/80 text-xs sm:text-sm">
+            <span class="font-semibold text-petal-600">💗 내 공지 확인 체크</span>
+            <span id="noticeProgressLabel" class="font-extrabold text-clover-900">0 / 0 완료</span>
+          </div>
+        </div>
+
+        <!-- 카테고리 필터 버튼들 -->
+        <div class="flex flex-wrap items-center gap-2" id="categoryFilterBar" role="group" aria-label="공지 카테고리 필터">
+          <button
+            type="button"
+            data-category="all"
+            class="category-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-clover-600 text-white shadow-sm transition"
+          >
+            전체
+          </button>
+          <button
+            type="button"
+            data-category="mission"
+            class="category-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-clover-50 hover:bg-clover-100 text-clover-800 border border-clover-200/80 transition"
+          >
+            📌 필수 미션
+          </button>
+          <button
+            type="button"
+            data-category="sanction"
+            class="category-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-clover-50 hover:bg-clover-100 text-clover-800 border border-clover-200/80 transition"
+          >
+            🚨 제재·강퇴
+          </button>
+          <button
+            type="button"
+            data-category="rules"
+            class="category-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-clover-50 hover:bg-clover-100 text-clover-800 border border-clover-200/80 transition"
+          >
+            📜 상세 규칙
+          </button>
+          <button
+            type="button"
+            data-category="guide"
+            class="category-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-clover-50 hover:bg-clover-100 text-clover-800 border border-clover-200/80 transition"
+          >
+            💡 기타 안내
+          </button>
+        </div>
+      </section>
+
+      <!-- 공지 섹션 카드 그리드 -->
+      <section id="noticeCardsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></section>
+
+      <!-- 검색 결과 없음 안내 -->
+      <div
+        id="emptyNoticeState"
+        class="hidden bg-white border border-clover-200 rounded-3xl p-10 text-center space-y-2 shadow-card"
+      >
+        <p class="text-3xl">🍀</p>
+        <p class="text-base font-bold text-clover-900">검색 조건에 맞는 공지 항목이 없어요.</p>
+        <p class="text-sm text-slate-500">다른 검색어를 입력하거나 '전체' 카테고리를 선택해 보세요.</p>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         탭 2: 경고 현황 관리
+    ========================================================== -->
+    <section id="warningTabPanel" class="hidden space-y-6">
+      <!-- 관리자 세션 바 -->
+      <div class="rounded-3xl bg-white/95 border border-clover-200/90 p-4 sm:p-5 shadow-card flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
+              🟨 경고 1회: 2주간 추가 위반 없을 시 1회 소멸
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-900 border border-rose-200">
+              🔴 경고 3회 누적 또는 중대 위반 시 즉시 강퇴
+            </span>
+            <span id="adminSessionBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+              🔒 관리자 미인증 (조회 전용)
+            </span>
+          </div>
+          <p id="warningAccessGuideText" class="text-xs sm:text-sm text-slate-600">
+            일반 방문자는 멤버별 경고 현황과 상세 이력을 조회할 수 있으며, 경고 입력·수정·삭제는 관리자 로그인 후 가능합니다.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="warningTabAuthBtn"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+          >
+            <span>🔐</span>
+            <span id="warningTabAuthLabel">관리자 로그인</span>
+          </button>
+          <button
+            type="button"
+            id="openAddMemberModalBtn"
+            class="hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-clover-600 hover:bg-clover-700 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+          >
+            <span>➕</span>
+            <span>경고 등록</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 검색, 필터 및 정렬 바 -->
+      <div class="bg-white/95 border border-clover-200/80 rounded-3xl p-4 sm:p-5 shadow-card flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" id="warningFilterBar" role="group" aria-label="경고 상태 필터">
+          <button
+            type="button"
+            data-wfilter="all"
+            class="wfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-clover-600 text-white shadow-sm transition"
+          >
+            전체 멤버
+          </button>
+          <button
+            type="button"
+            data-wfilter="hasWarning"
+            class="wfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition"
+          >
+            경고 보유 (1회 이상)
+          </button>
+          <button
+            type="button"
+            data-wfilter="banTarget"
+            class="wfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-petal-50 hover:bg-petal-100 text-rose-800 border border-petal-200 transition"
+          >
+            즉시 강퇴 대상 (3회 이상)
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+            <input
+              type="text"
+              id="warningSearchInput"
+              placeholder="닉네임 또는 위반 사유 검색"
+              class="w-full sm:w-52 pl-8 pr-3 py-2 rounded-xl bg-clover-50/60 border border-clover-200 focus:bg-white focus:border-clover-500 outline-none text-xs sm:text-sm"
+            />
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="warningSortSelect" class="text-xs font-semibold text-slate-600 shrink-0">정렬:</label>
+            <select
+              id="warningSortSelect"
+              class="px-3 py-2 rounded-xl bg-clover-50/70 border border-clover-200 text-xs sm:text-sm font-semibold text-clover-900 focus:outline-none focus:border-clover-500"
+            >
+              <option value="countDesc">경고 많은 순</option>
+              <option value="countAsc">경고 적은 순</option>
+              <option value="nameAsc">닉네임 가나다순</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 경고 멤버 카드 목록 -->
+      <div id="warningCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- 경고 멤버 없음 안내 (초기 빈 상태 포함) -->
+      <div
+        id="emptyWarningState"
+        class="hidden bg-white border border-clover-200 rounded-3xl p-10 text-center space-y-2 shadow-card"
+      >
+        <p class="text-3xl">🍀</p>
+        <p id="emptyWarningTitle" class="text-base font-bold text-clover-900">등록된 경고 현황이 없습니다.</p>
+        <p id="emptyWarningDesc" class="text-sm text-slate-500">
+          관리자 로그인 후 새 경고 내역을 등록하면 모든 기기에 실시간으로 표시됩니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="mt-10 pt-6 border-t border-clover-200/70 text-center text-xs text-slate-500 space-y-1">
+      <p>🍀 &lt;플로버라면 들어오는게 인지상정&gt; 팬 커뮤니티 실시간 공지 &amp; 경고 현황 웹앱</p>
+      <p>경고 기준: 규칙 위반 시 경고 1회(2주간 추가 위반 없을 시 1회 소멸) · 경고 3회 누적 또는 중대 위반 시 즉시 강퇴</p>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       모달 0: 관리자 로그인 모달 (Firebase Auth 이메일/비밀번호)
+  ========================================================== -->
+  <div
+    id="adminLoginModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminLoginModalTitle"
+  >
+    <div class="bg-white rounded-3xl max-w-md w-full border border-clover-200 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h2 id="adminLoginModalTitle" class="text-base sm:text-lg font-extrabold">
+          🔐 관리자 로그인
+        </h2>
+        <button
+          type="button"
+          id="closeAdminLoginModalBtn"
+          class="w-9 h-9 rounded-xl hover:bg-slate-800 text-white font-bold flex items-center justify-center transition"
+          aria-label="관리자 로그인 모달 닫기"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="adminLoginForm" class="p-6 space-y-4">
+        <div class="rounded-2xl bg-clover-50 border border-clover-200 p-3.5 text-xs text-clover-900 leading-relaxed">
+          Firebase Authentication(이메일/비밀번호)에 등록된 관리자 계정으로 로그인해야 경고 입력·수정·삭제가 가능합니다.
+        </div>
+
+        <div>
+          <label for="adminEmailInput" class="block text-xs font-bold text-clover-900 mb-1.5">
+            관리자 이메일 *
+          </label>
+          <input
+            type="email"
+            id="adminEmailInput"
+            required
+            autocomplete="username"
+            placeholder="admin@example.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-clover-200 focus:border-clover-500 focus:ring-2 focus:ring-clover-200 outline-none text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="adminPasswordInput" class="block text-xs font-bold text-clover-900 mb-1.5">
+            관리자 비밀번호 *
+          </label>
+          <input
+            type="password"
+            id="adminPasswordInput"
+            required
+            autocomplete="current-password"
+            placeholder="비밀번호 입력"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-clover-200 focus:border-clover-500 focus:ring-2 focus:ring-clover-200 outline-none text-sm"
+          />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button
+            type="button"
+            id="cancelAdminLoginBtn"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            id="submitAdminLoginBtn"
+            class="px-5 py-2.5 rounded-xl bg-clover-600 hover:bg-clover-700 text-white text-sm font-bold shadow-sm transition"
+          >
+            로그인
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       모달 1: 공지 원문 전체 보기 모달
+  ========================================================== -->
+  <div
+    id="rawNoticeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rawModalTitle"
+  >
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col border border-clover-200 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-clover-50 border-b border-clover-200/80 flex items-center justify-between">
+        <h2 id="rawModalTitle" class="text-base sm:text-lg font-extrabold text-clover-900">
+          📄 공지사항 원문 전체 보기
+        </h2>
+        <button
+          type="button"
+          id="closeRawModalBtn"
+          class="w-9 h-9 rounded-xl hover:bg-clover-100 text-clover-900 font-bold flex items-center justify-center transition"
+          aria-label="원문 모달 닫기"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto flex-1">
+        <pre
+          id="rawNoticeText"
+          class="whitespace-pre-wrap font-sans text-sm text-slate-700 leading-relaxed bg-cream-50 p-4 rounded-2xl border border-clover-100"
+        ></pre>
+      </div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200/70 flex flex-wrap justify-end gap-2.5">
+        <button
+          type="button"
+          id="modalCopyRawBtn"
+          class="px-4 py-2 rounded-xl bg-clover-600 hover:bg-clover-700 text-white text-sm font-bold transition"
+        >
+          📋 원문 복사하기
+        </button>
+        <button
+          type="button"
+          id="closeRawModalFooterBtn"
+          class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-sm font-semibold transition"
+        >
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       모달 2: 새 멤버 경고 등록 모달 (관리자 전용)
+  ========================================================== -->
+  <div
+    id="addMemberModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="addMemberModalTitle"
+  >
+    <div class="bg-white rounded-3xl max-w-lg w-full border border-clover-200 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-clover-50 border-b border-clover-200/80 flex items-center justify-between">
+        <h2 id="addMemberModalTitle" class="text-base sm:text-lg font-extrabold text-clover-900">
+          🚨 경고 등록 (관리자 전용)
+        </h2>
+        <button
+          type="button"
+          id="closeAddMemberModalBtn"
+          class="w-9 h-9 rounded-xl hover:bg-clover-100 text-clover-900 font-bold flex items-center justify-center transition"
+          aria-label="경고 등록 모달 닫기"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="addMemberForm" class="p-6 space-y-4">
+        <div>
+          <label for="newMemberName" class="block text-xs font-bold text-clover-900 mb-1.5">
+            멤버 닉네임 (오픈프로필 기준) *
+          </label>
+          <input
+            type="text"
+            id="newMemberName"
+            required
+            placeholder="오픈프로필 닉네임 입력"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-clover-200 focus:border-clover-500 focus:ring-2 focus:ring-clover-200 outline-none text-sm"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="newMemberCount" class="block text-xs font-bold text-clover-900 mb-1.5">
+              부여할 경고 횟수 *
+            </label>
+            <select
+              id="newMemberCount"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-clover-200 focus:border-clover-500 outline-none text-sm bg-white"
+            >
+              <option value="1" selected>경고 1회 추가</option>
+              <option value="2">경고 2회 추가</option>
+              <option value="3">경고 3회 추가 (즉시 강퇴 대상)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="newMemberDate" class="block text-xs font-bold text-clover-900 mb-1.5">
+              발생 일자 *
+            </label>
+            <input
+              type="date"
+              id="newMemberDate"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-clover-200 focus:border-clover-500 outline-none text-sm"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="newMemberRulePreset" class="block text-xs font-bold text-clover-900 mb-1.5">
+            위반 규칙 선택
+          </label>
+          <select
+            id="newMemberRulePreset"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-clover-200 focus:border-clover-500 outline-none text-sm bg-white"
+          >
+            <option value="기본 채팅 매너 - 언어·도배">기본 채팅 매너 - 언어·도배 (욕설·비속어·단타·무의미 도배)</option>
+            <option value="기본 채팅 매너 - 관리자 사칭 금지">기본 채팅 매너 - 관리자 사칭 금지</option>
+            <option value="기본 채팅 매너 - 멘션 사용">기본 채팅 매너 - 멘션 사용 규칙 위반</option>
+            <option value="대화 주제 및 친목 - 민감 주제 금지">대화 주제 및 친목 - 민감 주제 금지</option>
+            <option value="대화 주제 및 친목 - 루머 언급 자제">대화 주제 및 친목 - 루머 언급 자제 위반</option>
+            <option value="대화 주제 및 친목 - 과도한 소유 발언 금지">대화 주제 및 친목 - 과도한 소유 발언 금지</option>
+            <option value="대화 주제 및 친목 - 소외감 조성 금지">대화 주제 및 친목 - 소외감 조성 금지 위반</option>
+            <option value="사진·미디어 에티켓 - 2차 가공 금지">사진·미디어 에티켓 - 2차 가공 금지</option>
+            <option value="사진·미디어 에티켓 - 사진 요청 제한">사진·미디어 에티켓 - 사진 요청 제한(24시간 이전)</option>
+            <option value="사진·미디어 에티켓 - 짤 등록">사진·미디어 에티켓 - 짤봇 등록 규칙 위반</option>
+            <option value="기타 이용 안내 - 무단 홍보">기타 이용 안내 - 무단 홍보(경고 1회)</option>
+            <option value="즉시 강퇴 항목 해당">즉시 강퇴 항목 해당(비하·루머·성희롱·음란물·분위기 훼손)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="newMemberReason" class="block text-xs font-bold text-clover-900 mb-1.5">
+            상세 사유 메모 *
+          </label>
+          <textarea
+            id="newMemberReason"
+            rows="2"
+            required
+            placeholder="위반 사유 및 조치 내용을 입력하세요."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-clover-200 focus:border-clover-500 focus:ring-2 focus:ring-clover-200 outline-none text-sm resize-none"
+          ></textarea>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button
+            type="button"
+            id="cancelAddMemberBtn"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-clover-600 hover:bg-clover-700 text-white text-sm font-bold shadow-sm transition"
+          >
+            경고 저장하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       모달 3: 기존 멤버 경고 이력 추가/수정 모달 (관리자 전용)
+  ========================================================== -->
+  <div
+    id="addLogModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="addLogModalTitle"
+  >
+    <div class="bg-white rounded-3xl max-w-md w-full border border-clover-200 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-amber-50 border-b border-amber-200/80 flex items-center justify-between">
+        <h2 id="addLogModalTitle" class="text-base sm:text-lg font-extrabold text-amber-950">
+          🟨 경고 이력 추가 (관리자 전용)
+        </h2>
+        <button
+          type="button"
+          id="closeAddLogModalBtn"
+          class="w-9 h-9 rounded-xl hover:bg-amber-100 text-amber-900 font-bold flex items-center justify-center transition"
+          aria-label="이력 추가 모달 닫기"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="addLogForm" class="p-6 space-y-4">
+        <input type="hidden" id="logTargetMemberId" />
+        <div class="p-3 rounded-2xl bg-clover-50 border border-clover-200 text-sm">
+          대상 멤버: <span id="logTargetMemberName" class="font-extrabold text-clover-900"></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="logCountDelta" class="block text-xs font-bold text-slate-700 mb-1">
+              경고 증감
+            </label>
+            <select
+              id="logCountDelta"
+              class="w-full px-3 py-2.5 rounded-xl border border-clover-200 text-sm bg-white"
+            >
+              <option value="1" selected>+1회 추가</option>
+              <option value="2">+2회 추가</option>
+              <option value="-1">-1회 소멸/차감</option>
+              <option value="0">0회 (기록만 남김)</option>
+            </select>
+          </div>
+          <div>
+            <label for="logDate" class="block text-xs font-bold text-slate-700 mb-1">
+              날짜 *
+            </label>
+            <input
+              type="date"
+              id="logDate"
+              required
+              class="w-full px-3 py-2.5 rounded-xl border border-clover-200 text-sm"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="logRule" class="block text-xs font-bold text-slate-700 mb-1">
+            위반 규칙
+          </label>
+          <input
+            type="text"
+            id="logRule"
+            placeholder="위반 규칙명 입력"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-clover-200 text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="logReason" class="block text-xs font-bold text-slate-700 mb-1">
+            사유 *
+          </label>
+          <input
+            type="text"
+            id="logReason"
+            required
+            placeholder="구체적인 사유를 입력하세요."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-clover-200 text-sm"
+          />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button
+            type="button"
+            id="cancelAddLogBtn"
+            class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold transition"
+          >
+            이력 저장
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       모달 4: 커스텀 확인 모달 (confirm 대체용)
+  ========================================================== -->
+  <div
+    id="confirmModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmModalTitle"
+  >
+    <div class="bg-white rounded-3xl max-w-sm w-full border border-clover-200 shadow-2xl p-6 space-y-4">
+      <h3 id="confirmModalTitle" class="text-base font-extrabold text-clover-900">확인</h3>
+      <p id="confirmModalMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button
+          type="button"
+          id="confirmCancelBtn"
+          class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition"
+        >
+          취소
+        </button>
+        <button
+          type="button"
+          id="confirmOkBtn"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition"
+        >
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       Firebase SDK (v11.6.1) 및 애플리케이션 로직 스크립트
+  ========================================================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      onSnapshot,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    // -----------------------------------------------------------
+    // [중요] Firebase 프로젝트 설정 (모든 기기 실시간 동기화용)
+    // 아래 FIREBASE_CONFIG에 본인의 Firebase Web 앱 설정값을 입력하세요.
+    // -----------------------------------------------------------
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyDaA0PQtl4F4RPSrN_nb55cwnXi-mZYiEA',
+      authDomain: 'rule-b2d99.firebaseapp.com',
+      projectId: 'rule-b2d99',
+      storageBucket: 'rule-b2d99.firebasestorage.app',
+      messagingSenderId: '306539027142',
+      appId: '1:306539027142:web:aca83565cd998dac0e15c7',
+    };
+
+    // 관리자 인증용 이메일 목록(소문자 기준). Firebase Auth 로그인 후 이메일이 일치하면 관리자로 인정합니다.
+    // 비워두면 Firebase Auth로 로그인된 모든 인증 사용자를 관리자로 취급합니다.
+    const ADMIN_EMAILS = [];
+
+    const STORAGE_MODE = 'FIREBASE';
+
+    // Firestore 컬렉션/문서 경로 상수
+    const PUBLIC_COLLECTION = 'flover_community_public';
+    const NOTICES_DOC_ID = 'notice_checks_state';
+    const WARNINGS_DOC_ID = 'warning_members_state';
+
+    // -----------------------------------------------------------
+    // 1. 공지 원문 상수 (사용자 제공 원문 그대로 보존)
+    // -----------------------------------------------------------
+    const RAW_NOTICE_TEXT = `🍀 <플로버라면 들어오는게 인지상정> 이용 안내 🍀
+
+반갑습니다, 플로버 여러분!
+모두가 편안하고 즐겁게 덕질할 수 있도록 아래 규칙을 반드시 확인해 주세요.
+
+📌 입장 후 필수 미션
+
+1.프로필 설정 (30분 이내)
+프로미스나인 관련 오픈프로필(사진 및 닉네임)로 변경해 주세요.
+닉네임 중복 방지: 기존 멤버와 겹칠 경우 닉네임을 바꾸거나 뒤에 겹치지 않는 이모티콘을 추가해 주세요.
+
+2.공지 확인 인증
+내용을 끝까지 읽으신 후, 이 게시글 댓글에 ‘공읽’ 또는 ‘ㄱㅇ’을 남겨주세요.
+
+3.하트 누르기
+방 하트와 공지 하트를 꾹 눌러주세요!
+
+🚨 제재 및 강퇴 기준
+
+🟨 경고 1회 (규칙 위반 시)
+
+경고 받은 날로부터 2주간 추가 위반이 없으면 경고 1회가 소멸됩니다.
+
+🔴 즉시 강퇴 (경고 3회 누적 또는 아래 항목 해당 시)
+
+멤버 비하, 악성 루머 및 허위사실 유포
+멤버 대상 성희롱 발언
+음란물 및 불건전한 미디어 공유
+기타 채팅방 분위기를 심각하게 해치는 행위
+
+📜 채팅방 상세 규칙 (위반 시 경고 1회)
+
+1.기본 채팅 매너
+언어·도배: 욕설, 비속어, 단타(줄바꿈 도배) 및 무의미한 도배를 삼가주세요.
+관리자 사칭 금지: 일반 방원이 규칙을 지적하거나 제재하는 멘트(예: @ㅇㅇ님 도배 금지입니다)는 삼가주세요.
+멘션 사용: 꼭 필요한 경우에만 태그해 주세요.
+
+2.대화 주제 및 친목
+민감 주제 금지: 음주, 흡연, 정치, 종교, 분란 조장, 타 아티스트 및 멤버 간 비교 발언을 금합니다.
+루머 언급 자제: 확인되지 않은 찌라시나 논란성 주제는 언급하지 말아주세요.
+과도한 소유 발언 금지: 닉네임 및 채팅 모두 허용되지 않습니다. (예: 이나경 내 와이프, 나 이나경 남친이요 등)
+소외감 조성 금지: 사담과 친목은 환영하지만, 소수 인원끼리만 대화해 다른 분들이 소외되지 않도록 배려해 주세요.
+
+3. 사진·미디어 및 팬덤 에티켓
+2차 가공 금지: 홈마님들이 촬영한 사진의 낙관(로고)을 자르거나 무단 보정·수정하지 말아주세요.
+사진 요청 제한: 입장 시점으로부터 24시간(1일)이 지난 후부터 사진 요청이 가능합니다.
+짤 등록: 짤봇에는 프로미스나인 관련 짤들만 등록 가능합니다.
+
+💡 기타 이용 안내
+
+홍보 규정: 입장 시점으로부터 3일이 지난 후부터 방장의 허가를 받아야 가능합니다. (무단 홍보 시 경고 1회)
+
+보이스룸 안내: 방 순위 유지를 위해 간혹 보이스룸이 개설됩니다. 알림이 불편하신 분들은 설정에서 알림을 꺼주시기 바랍니다. (설정 방법은 방장에게 문의)
+
+플로버 여러분 모두 이곳에서 행복한 덕질과 즐거운 일상 나누시길 바랍니다! 🍀
+공지야`;
+
+    // -----------------------------------------------------------
+    // 2. 구조화된 공지 섹션 데이터 (예시 문구 제거, 규칙 중심으로 간결 구성)
+    // -----------------------------------------------------------
+    const NOTICE_SECTIONS = [
+      {
+        id: 'mission-1-profile',
+        category: 'mission',
+        categoryLabel: '필수 미션',
+        badgeStyle: 'bg-clover-100 text-clover-800 border-clover-200',
+        icon: '🪪',
+        title: '1. 프로필 설정 (30분 이내)',
+        summary: '입장 후 30분 이내에 프로미스나인 오픈프로필 사진·닉네임 설정 및 중복 방지',
+        highlight: '30분 이내 완료',
+        items: [
+          {
+            label: '오픈프로필 변경',
+            desc: '프로미스나인 관련 오픈프로필(사진 및 닉네임)로 변경해 주세요.',
+          },
+          {
+            label: '닉네임 중복 방지',
+            desc: '기존 멤버와 겹칠 경우 닉네임을 바꾸거나 뒤에 겹치지 않는 이모티콘을 추가해 주세요.',
+          },
+        ],
+      },
+      {
+        id: 'mission-2-3-auth-heart',
+        category: 'mission',
+        categoryLabel: '필수 미션',
+        badgeStyle: 'bg-clover-100 text-clover-800 border-clover-200',
+        icon: '💗',
+        title: '2. 공지 확인 인증 & 3. 하트 누르기',
+        summary: '끝까지 읽고 댓글에 ‘공읽’ 또는 ‘ㄱㅇ’ 남기기 + 방 하트·공지 하트 누르기',
+        highlight: '‘공읽’ 또는 ‘ㄱㅇ’ 댓글',
+        items: [
+          {
+            label: '2. 공지 확인 인증',
+            desc: '내용을 끝까지 읽으신 후, 이 게시글 댓글에 ‘공읽’ 또는 ‘ㄱㅇ’을 남겨주세요.',
+          },
+          {
+            label: '3. 하트 누르기',
+            desc: '방 하트와 공지 하트를 꾹 눌러주세요!',
+          },
+        ],
+      },
+      {
+        id: 'sanction-warning',
+        category: 'sanction',
+        categoryLabel: '제재·강퇴',
+        badgeStyle: 'bg-amber-100 text-amber-900 border-amber-200',
+        icon: '🟨',
+        title: '경고 1회 (규칙 위반 시)',
+        summary: '경고 받은 날로부터 2주간 추가 위반이 없으면 경고 1회 소멸',
+        highlight: '2주 무위반 시 1회 소멸',
+        items: [
+          {
+            label: '2주 소멸 기준',
+            desc: '경고 받은 날로부터 2주간 추가 위반이 없으면 경고 1회가 소멸됩니다.',
+          },
+        ],
+      },
+      {
+        id: 'sanction-immediate-ban',
+        category: 'sanction',
+        categoryLabel: '제재·강퇴',
+        badgeStyle: 'bg-rose-100 text-rose-900 border-rose-200',
+        icon: '🔴',
+        title: '즉시 강퇴 기준',
+        summary: '경고 3회 누적 또는 중대 위반 항목 해당 시 즉시 강퇴',
+        highlight: '경고 3회 누적 / 중대 위반 즉시 강퇴',
+        items: [
+          {
+            label: '비하 및 루머',
+            desc: '멤버 비하, 악성 루머 및 허위사실 유포',
+          },
+          {
+            label: '성희롱 및 불건전 미디어',
+            desc: '멤버 대상 성희롱 발언, 음란물 및 불건전한 미디어 공유',
+          },
+          {
+            label: '채팅방 분위기 훼손',
+            desc: '기타 채팅방 분위기를 심각하게 해치는 행위',
+          },
+        ],
+      },
+      {
+        id: 'rules-manner',
+        category: 'rules',
+        categoryLabel: '상세 규칙',
+        badgeStyle: 'bg-petal-100 text-petal-600 border-petal-200',
+        icon: '💬',
+        title: '1. 기본 채팅 매너 (위반 시 경고 1회)',
+        summary: '언어·도배 금지, 관리자 사칭 금지, 꼭 필요한 경우에만 멘션 사용',
+        highlight: '위반 시 경고 1회',
+        items: [
+          {
+            label: '언어·도배',
+            desc: '욕설, 비속어, 단타(줄바꿈 도배) 및 무의미한 도배를 삼가주세요.',
+          },
+          {
+            label: '관리자 사칭 금지',
+            desc: '일반 방원이 규칙을 지적하거나 제재하는 멘트는 삼가주세요.',
+          },
+          {
+            label: '멘션 사용',
+            desc: '꼭 필요한 경우에만 태그해 주세요.',
+          },
+        ],
+      },
+      {
+        id: 'rules-topic-friendship',
+        category: 'rules',
+        categoryLabel: '상세 규칙',
+        badgeStyle: 'bg-petal-100 text-petal-600 border-petal-200',
+        icon: '🌷',
+        title: '2. 대화 주제 및 친목 (위반 시 경고 1회)',
+        summary: '민감 주제 금지, 루머 언급 자제, 과도한 소유 발언 금지, 소외감 조성 금지',
+        highlight: '위반 시 경고 1회',
+        items: [
+          {
+            label: '민감 주제 금지',
+            desc: '음주, 흡연, 정치, 종교, 분란 조장, 타 아티스트 및 멤버 간 비교 발언을 금합니다.',
+          },
+          {
+            label: '루머 언급 자제',
+            desc: '확인되지 않은 찌라시나 논란성 주제는 언급하지 말아주세요.',
+          },
+          {
+            label: '과도한 소유 발언 금지',
+            desc: '닉네임 및 채팅 모두 과도한 소유 발언은 허용되지 않습니다.',
+          },
+          {
+            label: '소외감 조성 금지',
+            desc: '사담과 친목은 환영하지만, 소수 인원끼리만 대화해 다른 분들이 소외되지 않도록 배려해 주세요.',
+          },
+        ],
+      },
+      {
+        id: 'rules-media-etiquette',
+        category: 'rules',
+        categoryLabel: '상세 규칙',
+        badgeStyle: 'bg-petal-100 text-petal-600 border-petal-200',
+        icon: '📸',
+        title: '3. 사진·미디어 및 팬덤 에티켓 (위반 시 경고 1회)',
+        summary: '홈마 사진 2차 가공 금지, 입장 24시간 이후 사진 요청, 프로미스나인 짤봇 등록',
+        highlight: '사진 요청 24시간 이후',
+        items: [
+          {
+            label: '2차 가공 금지',
+            desc: '홈마님들이 촬영한 사진의 낙관(로고)을 자르거나 무단 보정·수정하지 말아주세요.',
+          },
+          {
+            label: '사진 요청 제한',
+            desc: '입장 시점으로부터 24시간(1일)이 지난 후부터 사진 요청이 가능합니다.',
+          },
+          {
+            label: '짤 등록',
+            desc: '짤봇에는 프로미스나인 관련 짤들만 등록 가능합니다.',
+          },
+        ],
+      },
+      {
+        id: 'guide-etc',
+        category: 'guide',
+        categoryLabel: '기타 안내',
+        badgeStyle: 'bg-sky-100 text-sky-900 border-sky-200',
+        icon: '📢',
+        title: '홍보 규정 및 보이스룸 안내',
+        summary: '입장 3일 이후 방장 허가 시 홍보 가능(무단 홍보 경고 1회), 보이스룸 알림 안내',
+        highlight: '홍보 3일 이후 방장 허가',
+        items: [
+          {
+            label: '홍보 규정',
+            desc: '입장 시점으로부터 3일이 지난 후부터 방장의 허가를 받아야 가능합니다. (무단 홍보 시 경고 1회)',
+          },
+          {
+            label: '보이스룸 안내',
+            desc: '방 순위 유지를 위해 간혹 보이스룸이 개설됩니다. 알림이 불편하신 분들은 설정에서 알림을 꺼주시기 바랍니다. (설정 방법은 방장에게 문의)',
+          },
+        ],
+      },
+    ];
+
+    // -----------------------------------------------------------
+    // 3. 상태 관리 (예시 데이터 없음, 초기 빈 상태)
+    // -----------------------------------------------------------
+    let state = {
+      activeTab: 'notice', // 'notice' | 'warning'
+      selectedCategory: 'all',
+      searchQuery: '',
+      checkedSections: {}, // { [sectionId]: boolean }
+      warnings: [], // [] 초기 빈 배열 (예시 없음)
+      warningFilter: 'all', // 'all' | 'hasWarning' | 'banTarget'
+      warningSearch: '',
+      warningSort: 'countDesc', // 'countDesc' | 'countAsc' | 'nameAsc'
+      isAdmin: false,
+      currentUser: null,
+      firebaseReady: false,
+    };
+
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+    let unsubscribeWarnings = null;
+    let unsubscribeNotices = null;
+
+    // -----------------------------------------------------------
+    // 4. 토스트 알림 & 커스텀 확인 모달 유틸리티
+    // -----------------------------------------------------------
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const palette =
+        type === 'error'
+          ? 'bg-rose-600 text-white border-rose-700'
+          : type === 'warn'
+          ? 'bg-amber-500 text-white border-amber-600'
+          : 'bg-clover-800 text-white border-clover-900';
+
+      toast.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 ${palette}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById('confirmModal');
+      const titleEl = document.getElementById('confirmModalTitle');
+      const msgEl = document.getElementById('confirmModalMessage');
+      const okBtn = document.getElementById('confirmOkBtn');
+      const cancelBtn = document.getElementById('confirmCancelBtn');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      function cleanup() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        okBtn.removeEventListener('click', handleOk);
+        cancelBtn.removeEventListener('click', handleCancel);
+      }
+
+      function handleOk() {
+        cleanup();
+        if (typeof onConfirm === 'function') onConfirm();
+      }
+
+      function handleCancel() {
+        cleanup();
+      }
+
+      okBtn.addEventListener('click', handleOk);
+      cancelBtn.addEventListener('click', handleCancel);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      const trimmed = query.trim();
+      if (!trimmed) return safe;
+      const regex = new RegExp(`(${escapeRegExp(escapeHtml(trimmed))})`, 'gi');
+      return safe.replace(
+        regex,
+        '<mark class="bg-amber-200/90 text-clover-950 font-bold px-0.5 rounded">$1</mark>'
+      );
+    }
+
+    function getTodayDateString() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    // -----------------------------------------------------------
+    // 5. Firebase 초기화 및 실시간 동기화 (Firestore + Auth)
+    // -----------------------------------------------------------
+    function isFirebaseConfigValid(cfg) {
+      return Boolean(cfg && cfg.apiKey && cfg.projectId && cfg.appId);
+    }
+
+    function updateFirebaseBanner(statusType, text, badgeText) {
+      const banner = document.getElementById('firebaseStatusBanner');
+      const icon = document.getElementById('firebaseStatusIcon');
+      const msg = document.getElementById('firebaseStatusText');
+      const badge = document.getElementById('firebaseSyncBadge');
+
+      if (!banner || !icon || !msg || !badge) return;
+
+      msg.innerHTML = text;
+      badge.textContent = badgeText;
+
+      if (statusType === 'connected') {
+        banner.className =
+          'mb-4 rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-clover-50/95 border-clover-300 text-clover-950 shadow-card';
+        icon.textContent = '🟢';
+        badge.className =
+          'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-clover-100 text-clover-800 border border-clover-300 shrink-0';
+      } else if (statusType === 'error') {
+        banner.className =
+          'mb-4 rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-rose-50/95 border-rose-300 text-rose-950 shadow-card';
+        icon.textContent = '🔴';
+        badge.className =
+          'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 shrink-0';
+      } else {
+        banner.className =
+          'mb-4 rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-amber-50/95 border-amber-300 text-amber-950 shadow-card';
+        icon.textContent = '⚙️';
+        badge.className =
+          'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200 shrink-0';
+      }
+    }
+
+    function evaluateAdminRole(user) {
+      if (!user || user.isAnonymous) {
+        return false;
+      }
+      if (!user.email) {
+        return false;
+      }
+      if (!Array.isArray(ADMIN_EMAILS) || ADMIN_EMAILS.length === 0) {
+        return true;
+      }
+      const normalized = ADMIN_EMAILS.map((e) => String(e).trim().toLowerCase()).filter(Boolean);
+      return normalized.includes(String(user.email).trim().toLowerCase());
+    }
+
+    function updateAdminUI() {
+      const headerLabel = document.getElementById('adminAuthHeaderLabel');
+      const headerBtn = document.getElementById('adminAuthHeaderBtn');
+      const warningTabAuthLabel = document.getElementById('warningTabAuthLabel');
+      const warningTabAuthBtn = document.getElementById('warningTabAuthBtn');
+      const addMemberBtn = document.getElementById('openAddMemberModalBtn');
+      const sessionBadge = document.getElementById('adminSessionBadge');
+      const accessGuide = document.getElementById('warningAccessGuideText');
+      const rolePill = document.getElementById('roleStatusPill');
+
+      if (state.isAdmin && state.currentUser) {
+        headerLabel.textContent = '로그아웃';
+        headerBtn.className =
+          'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-sm transition active:scale-[0.99]';
+
+        warningTabAuthLabel.textContent = '관리자 로그아웃';
+        warningTabAuthBtn.className =
+          'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition';
+
+        addMemberBtn.classList.remove('hidden');
+        addMemberBtn.classList.add('inline-flex');
+
+        sessionBadge.className =
+          'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-clover-100 text-clover-800 border border-clover-300';
+        sessionBadge.textContent = `🔓 관리자 모드 (${state.currentUser.email || '인증됨'})`;
+
+        accessGuide.textContent =
+          '관리자 모드가 활성화되었습니다. 경고 등록, 횟수 증감, 이력 추가·삭제가 모든 기기에 실시간으로 저장됩니다.';
+
+        rolePill.className =
+          'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-clover-100 text-clover-800 font-bold border border-clover-300';
+        rolePill.innerHTML = '<span>🔓</span><span>관리자 편집 모드</span>';
+      } else {
+        headerLabel.textContent = '관리자 로그인';
+        headerBtn.className =
+          'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm shadow-sm transition active:scale-[0.99]';
+
+        warningTabAuthLabel.textContent = '관리자 로그인';
+        warningTabAuthBtn.className =
+          'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-sm transition';
+
+        addMemberBtn.classList.add('hidden');
+        addMemberBtn.classList.remove('inline-flex');
+
+        sessionBadge.className =
+          'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200';
+        sessionBadge.textContent = '🔒 관리자 미인증 (조회 전용)';
+
+        accessGuide.textContent =
+          '일반 방문자는 멤버별 경고 현황과 상세 이력을 조회할 수 있으며, 경고 입력·수정·삭제는 관리자 로그인 후 가능합니다.';
+
+        rolePill.className =
+          'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200';
+        rolePill.innerHTML = '<span>👀</span><span>열람 모드 (일반 방문자)</span>';
+      }
+
+      renderWarningMembers();
+    }
+
+    function startRealtimeListeners() {
+      if (!db || !state.firebaseReady) return;
+
+      if (typeof unsubscribeWarnings === 'function') {
+        unsubscribeWarnings();
+        unsubscribeWarnings = null;
+      }
+      if (typeof unsubscribeNotices === 'function') {
+        unsubscribeNotices();
+        unsubscribeNotices = null;
+      }
+
+      // 1) 경고 현황 실시간 구독
+      const warningsRef = doc(db, PUBLIC_COLLECTION, WARNINGS_DOC_ID);
+      unsubscribeWarnings = onSnapshot(
+        warningsRef,
+        (snapshot) => {
+          if (snapshot.exists()) {
+            const data = snapshot.data();
+            state.warnings = Array.isArray(data.members) ? data.members : [];
+          } else {
+            state.warnings = [];
+          }
+          updateSummaryStats();
+          renderWarningMembers();
+        },
+        (err) => {
+          console.error('경고 실시간 구독 오류:', err);
+          updateFirebaseBanner(
+            'error',
+            'Firestore 경고 데이터 실시간 구독에 실패했습니다. Firestore 보안 규칙 및 설정을 확인해 주세요.',
+            '동기화 오류'
+          );
+        }
+      );
+
+      // 2) 공지 확인 상태 실시간 구독
+      const noticesRef = doc(db, PUBLIC_COLLECTION, NOTICES_DOC_ID);
+      unsubscribeNotices = onSnapshot(
+        noticesRef,
+        (snapshot) => {
+          if (snapshot.exists()) {
+            const data = snapshot.data();
+            state.checkedSections =
+              data && data.checkedSections && typeof data.checkedSections === 'object'
+                ? data.checkedSections
+                : {};
+          } else {
+            state.checkedSections = {};
+          }
+          updateSummaryStats();
+          renderNoticeSections();
+        },
+        (err) => {
+          console.error('공지 확인 실시간 구독 오류:', err);
+        }
+      );
+    }
+
+    async function initFirebase() {
+      if (!isFirebaseConfigValid(FIREBASE_CONFIG)) {
+        state.firebaseReady = false;
+        updateFirebaseBanner(
+          'warn',
+          '<strong>FIREBASE_CONFIG</strong>가 아직 입력되지 않았습니다. 상단 스크립트의 <code>FIREBASE_CONFIG</code>에 Firebase 프로젝트 키를 넣으면 모든 기기 실시간 동기화가 작동합니다.',
+          '설정 필요'
+        );
+        return;
+      }
+
+      try {
+        firebaseApp = initializeApp(FIREBASE_CONFIG);
+        auth = getAuth(firebaseApp);
+        db = getFirestore(firebaseApp);
+        state.firebaseReady = true;
+
+        updateFirebaseBanner(
+          'connected',
+          '<strong>Firebase 실시간 동기화 연결됨</strong> — 공지 확인 및 경고 현황이 접속한 모든 기기에서 실시간으로 반영됩니다.',
+          '실시간 동기화 중'
+        );
+
+        onAuthStateChanged(auth, (user) => {
+          state.currentUser = user || null;
+          state.isAdmin = evaluateAdminRole(user);
+          updateAdminUI();
+          if (user) {
+            startRealtimeListeners();
+          }
+        });
+
+        // 초기 조회용 익명 세션 확보 (관리자 이메일 로그인 시 onAuthStateChanged로 관리자 권한 전환)
+        if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.error('Firebase 초기화 실패:', err);
+        state.firebaseReady = false;
+        updateFirebaseBanner(
+          'error',
+          `Firebase 연결 오류: ${escapeHtml(err.message || '설정을 확인해 주세요.')}`,
+          '연결 실패'
+        );
+      }
+    }
+
+    async function persistWarningsToFirebase(nextWarnings) {
+      if (!state.isAdmin || !state.currentUser) {
+        showToast('관리자 로그인 후에만 경고 데이터를 저장할 수 있습니다.', 'error');
+        return false;
+      }
+      if (!state.firebaseReady || !db) {
+        showToast('Firebase 설정이 완료되지 않아 저장할 수 없습니다.', 'warn');
+        return false;
+      }
+
+      try {
+        const warningsRef = doc(db, PUBLIC_COLLECTION, WARNINGS_DOC_ID);
+        await setDoc(
+          warningsRef,
+          {
+            members: nextWarnings,
+            updatedAt: new Date().toISOString(),
+            updatedBy: state.currentUser.email || state.currentUser.uid,
+          },
+          { merge: false }
+        );
+        return true;
+      } catch (err) {
+        console.error('경고 저장 오류:', err);
+        showToast(`저장 실패: ${err.message || '권한 또는 네트워크를 확인해 주세요.'}`, 'error');
+        return false;
+      }
+    }
+
+    async function persistCheckedSectionsToFirebase(nextChecked) {
+      if (!state.firebaseReady || !db) {
+        showToast('Firebase 설정 후 공지 확인 상태가 모든 기기에 저장됩니다.', 'warn');
+        return false;
+      }
+
+      try {
+        if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+        const noticesRef = doc(db, PUBLIC_COLLECTION, NOTICES_DOC_ID);
+        await setDoc(
+          noticesRef,
+          {
+            checkedSections: nextChecked,
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: false }
+        );
+        return true;
+      } catch (err) {
+        console.error('공지 체크 저장 오류:', err);
+        showToast(`공지 체크 동기화 실패: ${err.message || '권한을 확인해 주세요.'}`, 'error');
+        return false;
+      }
+    }
+
+    // -----------------------------------------------------------
+    // 6. 요약 통계 카드 업데이트
+    // -----------------------------------------------------------
+    function updateSummaryStats() {
+      const totalSections = NOTICE_SECTIONS.length;
+      const checkedCount = NOTICE_SECTIONS.filter((s) => !!state.checkedSections[s.id]).length;
+
+      const warningMembersCount = state.warnings.filter((m) => Number(m.count) > 0).length;
+      const totalWarningSum = state.warnings.reduce(
+        (acc, m) => acc + Math.max(0, Number(m.count) || 0),
+        0
+      );
+      const banTargetCount = state.warnings.filter((m) => Number(m.count) >= 3).length;
+
+      document.getElementById('statTotalSections').textContent = `${totalSections}개`;
+      document.getElementById('statCheckedSummary').textContent = `확인 완료: ${checkedCount} / ${totalSections}개`;
+
+      document.getElementById('statWarningMembers').textContent = `${warningMembersCount}명`;
+      document.getElementById('statTotalWarnings').textContent = `누적 경고 수: ${totalWarningSum}회`;
+
+      document.getElementById('statBanTargets').textContent = `${banTargetCount}명`;
+      document.getElementById('noticeProgressLabel').textContent = `${checkedCount} / ${totalSections} 완료`;
+    }
+
+    // -----------------------------------------------------------
+    // 7. 탭 전환 로직
+    // -----------------------------------------------------------
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+
+      const tabNoticeBtn = document.getElementById('tabNoticeBtn');
+      const tabWarningBtn = document.getElementById('tabWarningBtn');
+      const noticePanel = document.getElementById('noticeTabPanel');
+      const warningPanel = document.getElementById('warningTabPanel');
+
+      if (tabName === 'notice') {
+        tabNoticeBtn.className =
+          'flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition bg-clover-600 text-white shadow-sm';
+        tabNoticeBtn.setAttribute('aria-selected', 'true');
+
+        tabWarningBtn.className =
+          'flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition text-clover-800 hover:bg-clover-50';
+        tabWarningBtn.setAttribute('aria-selected', 'false');
+
+        noticePanel.classList.remove('hidden');
+        warningPanel.classList.add('hidden');
+      } else {
+        tabWarningBtn.className =
+          'flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition bg-clover-600 text-white shadow-sm';
+        tabWarningBtn.setAttribute('aria-selected', 'true');
+
+        tabNoticeBtn.className =
+          'flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition text-clover-800 hover:bg-clover-50';
+        tabNoticeBtn.setAttribute('aria-selected', 'false');
+
+        warningPanel.classList.remove('hidden');
+        noticePanel.classList.add('hidden');
+      }
+    }
+
+    // -----------------------------------------------------------
+    // 8. 공지사항 뷰어 렌더링 및 인터랙션
+    // -----------------------------------------------------------
+    function renderNoticeSections() {
+      const container = document.getElementById('noticeCardsContainer');
+      const emptyEl = document.getElementById('emptyNoticeState');
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const filtered = NOTICE_SECTIONS.filter((sec) => {
+        const matchesCategory = state.selectedCategory === 'all' || sec.category === state.selectedCategory;
+        if (!matchesCategory) return false;
+
+        if (!query) return true;
+
+        const haystack = [
+          sec.title,
+          sec.summary,
+          sec.highlight,
+          sec.categoryLabel,
+          ...sec.items.map((item) => `${item.label} ${item.desc}`),
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return haystack.includes(query);
+      });
+
+      container.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      filtered.forEach((sec) => {
+        const isChecked = !!state.checkedSections[sec.id];
+        const card = document.createElement('article');
+
+        card.className = `rounded-3xl border p-5 sm:p-6 transition shadow-card flex flex-col justify-between ${
+          isChecked
+            ? 'bg-clover-50/70 border-clover-300'
+            : 'bg-white/95 border-clover-200/80 hover:border-clover-300'
+        }`;
+
+        const itemsHtml = sec.items
+          .map(
+            (item) => `
+            <li class="rounded-2xl bg-cream-50/90 border border-clover-100 p-3.5">
+              <p class="text-sm font-bold text-clover-900">
+                ${highlightText(item.label, state.searchQuery)}
+              </p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                ${highlightText(item.desc, state.searchQuery)}
+              </p>
+            </li>
+          `
+          )
+          .join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${sec.badgeStyle}">
+                  <span>${sec.icon}</span>
+                  <span>${escapeHtml(sec.categoryLabel)}</span>
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                  ${highlightText(sec.highlight, state.searchQuery)}
+                </span>
+              </div>
+
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl border text-xs font-bold transition shrink-0 ${
+                isChecked
+                  ? 'bg-clover-600 text-white border-clover-600'
+                  : 'bg-white text-clover-800 border-clover-200 hover:bg-clover-50'
+              }">
+                <input
+                  type="checkbox"
+                  class="sr-only notice-check-input"
+                  data-section-id="${escapeHtml(sec.id)}"
+                  ${isChecked ? 'checked' : ''}
+                />
+                <span>${isChecked ? '✓ 확인됨' : '확인 체크'}</span>
+              </label>
+            </div>
+
+            <h2 class="text-base sm:text-lg font-extrabold text-clover-950">
+              ${highlightText(sec.title, state.searchQuery)}
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4">
+              ${highlightText(sec.summary, state.searchQuery)}
+            </p>
+
+            <ul class="space-y-2.5">
+              ${itemsHtml}
+            </ul>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('.notice-check-input').forEach((input) => {
+        input.addEventListener('change', async (e) => {
+          const sectionId = e.target.getAttribute('data-section-id');
+          const nextChecked = {
+            ...state.checkedSections,
+            [sectionId]: e.target.checked,
+          };
+          state.checkedSections = nextChecked;
+          updateSummaryStats();
+          renderNoticeSections();
+          await persistCheckedSectionsToFirebase(nextChecked);
+          showToast(
+            e.target.checked ? '공지 확인 상태를 동기화했습니다.' : '공지 확인 체크를 해제했습니다.'
+          );
+        });
+      });
+    }
+
+    // -----------------------------------------------------------
+    // 9. 경고 현황 렌더링 및 관리자 전용 CRUD 로직
+    // -----------------------------------------------------------
+    function getMemberStatusBadge(count) {
+      const n = Number(count) || 0;
+      if (n >= 3) {
+        return {
+          label: '🔴 즉시 강퇴 대상 (경고 3회 누적)',
+          badgeClass: 'bg-rose-100 text-rose-900 border-rose-300',
+          cardClass: 'bg-rose-50/40 border-rose-300',
+        };
+      }
+      if (n === 2) {
+        return {
+          label: '⚠️ 경고 2회 누적 (1회 추가 시 강퇴)',
+          badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+          cardClass: 'bg-white border-amber-200',
+        };
+      }
+      if (n === 1) {
+        return {
+          label: '🟨 경고 1회 (2주 무위반 시 소멸)',
+          badgeClass: 'bg-yellow-100 text-yellow-900 border-yellow-300',
+          cardClass: 'bg-white border-clover-200/90',
+        };
+      }
+      return {
+        label: '🟢 정상 (경고 0회)',
+        badgeClass: 'bg-clover-100 text-clover-800 border-clover-200',
+        cardClass: 'bg-white border-clover-200/80',
+      };
+    }
+
+    function renderWarningMembers() {
+      const container = document.getElementById('warningCardsContainer');
+      const emptyEl = document.getElementById('emptyWarningState');
+      const emptyTitle = document.getElementById('emptyWarningTitle');
+      const emptyDesc = document.getElementById('emptyWarningDesc');
+
+      let list = Array.isArray(state.warnings) ? state.warnings.slice() : [];
+
+      if (state.warningFilter === 'hasWarning') {
+        list = list.filter((m) => Number(m.count) >= 1);
+      } else if (state.warningFilter === 'banTarget') {
+        list = list.filter((m) => Number(m.count) >= 3);
+      }
+
+      const wq = state.warningSearch.trim().toLowerCase();
+      if (wq) {
+        list = list.filter((m) => {
+          const logsText = Array.isArray(m.logs)
+            ? m.logs.map((l) => `${l.rule || ''} ${l.reason || ''} ${l.date || ''}`).join(' ')
+            : '';
+          return `${m.nickname || ''} ${logsText}`.toLowerCase().includes(wq);
+        });
+      }
+
+      if (state.warningSort === 'countDesc') {
+        list.sort(
+          (a, b) => Number(b.count) - Number(a.count) || String(a.nickname).localeCompare(String(b.nickname), 'ko')
+        );
+      } else if (state.warningSort === 'countAsc') {
+        list.sort(
+          (a, b) => Number(a.count) - Number(b.count) || String(a.nickname).localeCompare(String(b.nickname), 'ko')
+        );
+      } else if (state.warningSort === 'nameAsc') {
+        list.sort((a, b) => String(a.nickname).localeCompare(String(b.nickname), 'ko'));
+      }
+
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        emptyEl.classList.remove('hidden');
+        if (state.warnings.length === 0) {
+          emptyTitle.textContent = '등록된 경고 현황이 없습니다.';
+          emptyDesc.textContent = state.isAdmin
+            ? '상단의 [경고 등록] 버튼을 눌러 새 경고 내역을 추가해 주세요.'
+            : '현재 등록된 경고 내역이 없습니다. 관리자 로그인 후 경고를 입력할 수 있습니다.';
+        } else {
+          emptyTitle.textContent = '검색 또는 필터 조건에 맞는 멤버가 없습니다.';
+          emptyDesc.textContent = '다른 상태 필터나 검색어를 선택해 보세요.';
+        }
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      list.forEach((member) => {
+        const count = Math.max(0, Number(member.count) || 0);
+        const status = getMemberStatusBadge(count);
+
+        const pipsHtml = [0, 1, 2]
+          .map((idx) => {
+            const active = idx < count;
+            const pipColor =
+              count >= 3
+                ? active
+                  ? 'bg-rose-500 border-rose-600 text-white'
+                  : 'bg-slate-100 border-slate-200 text-slate-400'
+                : active
+                ? 'bg-amber-400 border-amber-500 text-amber-950'
+                : 'bg-slate-100 border-slate-200 text-slate-400';
+            return `
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-xs font-extrabold ${pipColor}">
+                ${active ? '!' : '·'}
+              </span>
+            `;
+          })
+          .join('');
+
+        const logsHtml =
+          Array.isArray(member.logs) && member.logs.length > 0
+            ? member.logs
+                .map(
+                  (log) => `
+                <div class="rounded-2xl bg-cream-50 border border-clover-100 p-3 flex items-start justify-between gap-2.5">
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                      <span class="font-bold text-clover-900">${escapeHtml(log.date || '-')}</span>
+                      <span class="text-slate-300">•</span>
+                      <span class="px-2 py-0.5 rounded-md bg-clover-100/80 text-clover-800 font-semibold">
+                        ${escapeHtml(log.rule || '규칙 위반')}
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed break-words">
+                      ${escapeHtml(log.reason || '')}
+                    </p>
+                    <p class="text-[11px] text-slate-400">
+                      ※ 경고 받은 날로부터 2주간 추가 위반 없을 시 경고 1회 소멸 기준
+                    </p>
+                  </div>
+                  ${
+                    state.isAdmin
+                      ? `<button
+                          type="button"
+                          data-member-id="${escapeHtml(member.id)}"
+                          data-log-id="${escapeHtml(log.id)}"
+                          title="이력 삭제"
+                          class="delete-log-btn text-slate-400 hover:text-rose-600 text-xs font-bold px-2 py-1 rounded-lg hover:bg-rose-50 transition shrink-0"
+                        >
+                          삭제
+                        </button>`
+                      : ''
+                  }
+                </div>
+              `
+                )
+                .join('')
+            : `<p class="text-xs text-slate-400 italic py-2">등록된 경고 이력이 없습니다.</p>`;
+
+        const adminControlsHtml = state.isAdmin
+          ? `
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                data-member-id="${escapeHtml(member.id)}"
+                class="inc-warning-btn px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-extrabold transition"
+              >
+                +1 경고
+              </button>
+              <button
+                type="button"
+                data-member-id="${escapeHtml(member.id)}"
+                class="dec-warning-btn px-3 py-1.5 rounded-xl bg-clover-100 hover:bg-clover-200 text-clover-900 text-xs font-bold transition"
+              >
+                -1 소멸/차감
+              </button>
+              <button
+                type="button"
+                data-member-id="${escapeHtml(member.id)}"
+                class="open-log-modal-btn px-3 py-1.5 rounded-xl bg-white hover:bg-clover-50 text-clover-800 border border-clover-200 text-xs font-bold transition"
+              >
+                + 이력 추가
+              </button>
+            </div>
+          `
+          : `<span class="text-xs font-semibold text-slate-500">🔒 관리자 전용 조작</span>`;
+
+        const deleteMemberBtnHtml = state.isAdmin
+          ? `<button
+              type="button"
+              data-member-id="${escapeHtml(member.id)}"
+              class="delete-member-btn text-xs text-slate-400 hover:text-rose-600 font-semibold transition"
+            >
+              멤버 삭제
+            </button>`
+          : '';
+
+        const card = document.createElement('article');
+        card.className = `rounded-3xl border p-5 sm:p-6 shadow-card flex flex-col justify-between gap-4 ${status.cardClass}`;
+
+        card.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-clover-950">
+                  ${escapeHtml(member.nickname)}
+                </h3>
+                <span class="inline-flex items-center mt-1.5 px-3 py-1 rounded-full text-xs font-bold border ${status.badgeClass}">
+                  ${escapeHtml(status.label)}
+                </span>
+              </div>
+
+              <div class="text-right">
+                <span class="text-xs text-slate-500 block">누적 경고</span>
+                <span class="text-2xl font-extrabold ${
+                  count >= 3 ? 'text-rose-600' : count > 0 ? 'text-amber-600' : 'text-clover-700'
+                }">${count}회</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/70">
+              <div class="flex items-center gap-1.5" aria-label="경고 3회 중 ${count}회">
+                ${pipsHtml}
+              </div>
+              ${adminControlsHtml}
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold text-clover-900">경고 이력 (${Array.isArray(member.logs) ? member.logs.length : 0}건)</p>
+                ${deleteMemberBtnHtml}
+              </div>
+              <div class="space-y-2 max-h-52 overflow-y-auto pr-1">
+                ${logsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      if (!state.isAdmin) return;
+
+      container.querySelectorAll('.inc-warning-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const memberId = btn.getAttribute('data-member-id');
+          adjustMemberWarning(memberId, 1, '관리자 경고 +1 부여');
+        });
+      });
+
+      container.querySelectorAll('.dec-warning-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const memberId = btn.getAttribute('data-member-id');
+          adjustMemberWarning(memberId, -1, '2주 경과 소멸 또는 관리자 차감(-1)');
+        });
+      });
+
+      container.querySelectorAll('.open-log-modal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const memberId = btn.getAttribute('data-member-id');
+          const target = state.warnings.find((m) => m.id === memberId);
+          if (!target) return;
+
+          document.getElementById('logTargetMemberId').value = target.id;
+          document.getElementById('logTargetMemberName').textContent = target.nickname;
+          document.getElementById('logCountDelta').value = '1';
+          document.getElementById('logDate').value = getTodayDateString();
+          document.getElementById('logRule').value = '기본 채팅 매너 - 언어·도배';
+          document.getElementById('logReason').value = '';
+
+          const modal = document.getElementById('addLogModal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+
+      container.querySelectorAll('.delete-log-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!state.isAdmin) return;
+          const memberId = btn.getAttribute('data-member-id');
+          const logId = btn.getAttribute('data-log-id');
+
+          const nextWarnings = state.warnings.map((m) => {
+            if (m.id !== memberId) return m;
+            return {
+              ...m,
+              logs: (m.logs || []).filter((l) => l.id !== logId),
+            };
+          });
+
+          const saved = await persistWarningsToFirebase(nextWarnings);
+          if (saved) {
+            showToast('경고 이력 항목을 삭제했습니다.');
+          }
+        });
+      });
+
+      container.querySelectorAll('.delete-member-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!state.isAdmin) return;
+          const memberId = btn.getAttribute('data-member-id');
+          const member = state.warnings.find((m) => m.id === memberId);
+          if (!member) return;
+
+          openConfirmModal(
+            '멤버 경고 기록 삭제',
+            `'${member.nickname}' 님의 경고 현황 및 이력을 모두 삭제할까요?`,
+            async () => {
+              const nextWarnings = state.warnings.filter((m) => m.id !== memberId);
+              const saved = await persistWarningsToFirebase(nextWarnings);
+              if (saved) {
+                showToast(`'${member.nickname}' 님의 기록을 삭제했습니다.`);
+              }
+            }
+          );
+        });
+      });
+    }
+
+    async function adjustMemberWarning(memberId, delta, noteText) {
+      if (!state.isAdmin) {
+        showToast('관리자 로그인 후에만 경고를 변경할 수 있습니다.', 'error');
+        return;
+      }
+
+      const member = state.warnings.find((m) => m.id === memberId);
+      if (!member) return;
+
+      const prevCount = Number(member.count) || 0;
+      const nextCount = Math.max(0, prevCount + delta);
+
+      if (prevCount === nextCount) {
+        showToast(delta < 0 ? '이미 경고 0회 상태입니다.' : '경고 횟수에 변동이 없습니다.', 'warn');
+        return;
+      }
+
+      const newLog = {
+        id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        date: getTodayDateString(),
+        rule: delta > 0 ? '규칙 위반 경고 부여' : '경고 소멸 / 차감 처리',
+        reason: `${noteText} (${prevCount}회 → ${nextCount}회)`,
+        delta,
+      };
+
+      const nextWarnings = state.warnings.map((m) => {
+        if (m.id !== memberId) return m;
+        return {
+          ...m,
+          count: nextCount,
+          logs: [newLog, ...(Array.isArray(m.logs) ? m.logs : [])],
+        };
+      });
+
+      const saved = await persistWarningsToFirebase(nextWarnings);
+      if (saved) {
+        if (nextCount >= 3) {
+          showToast(`🔴 '${member.nickname}' 님이 경고 3회 누적 즉시 강퇴 대상이 되었습니다!`, 'error');
+        } else {
+          showToast(`'${member.nickname}' 님의 경고가 ${nextCount}회로 동기화되었습니다.`);
+        }
+      }
+    }
+
+    // -----------------------------------------------------------
+    // 10. 클립보드 복사 (document.execCommand 우선 + navigator fallback)
+    // -----------------------------------------------------------
+    function copyTextToClipboard(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const successful = document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        if (successful) {
+          showToast('공지사항 원문이 클립보드에 복사되었습니다! 🍀');
+          return;
+        }
+      } catch (err) {
+        console.warn('execCommand 복사 실패, navigator 시도:', err);
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast('공지사항 원문이 클립보드에 복사되었습니다! 🍀'))
+          .catch(() => showToast('복사에 실패했습니다. 원문 보기 창에서 직접 복사해 주세요.', 'error'));
+      } else {
+        showToast('복사에 실패했습니다. 원문 보기 창에서 직접 복사해 주세요.', 'error');
+      }
+    }
+
+    // -----------------------------------------------------------
+    // 11. 관리자 로그인/로그아웃 및 이벤트 리스너 바인딩
+    // -----------------------------------------------------------
+    function openAdminLoginModal() {
+      if (!state.firebaseReady || !auth) {
+        showToast('Firebase 설정(FIREBASE_CONFIG)을 먼저 입력해 주세요.', 'warn');
+        return;
+      }
+      document.getElementById('adminEmailInput').value = '';
+      document.getElementById('adminPasswordInput').value = '';
+      const modal = document.getElementById('adminLoginModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleAdminAuthAction() {
+      if (state.isAdmin && auth) {
+        try {
+          await signOut(auth);
+          await signInAnonymously(auth);
+          showToast('관리자 로그아웃되었습니다.');
+        } catch (err) {
+          console.error('로그아웃 오류:', err);
+          showToast('로그아웃 처리 중 오류가 발생했습니다.', 'error');
+        }
+      } else {
+        openAdminLoginModal();
+      }
+    }
+
+    function bindEvents() {
+      // 탭 전환
+      document.getElementById('tabNoticeBtn').addEventListener('click', () => switchTab('notice'));
+      document.getElementById('tabWarningBtn').addEventListener('click', () => switchTab('warning'));
+
+      // 관리자 로그인/로그아웃 버튼들
+      document.getElementById('adminAuthHeaderBtn').addEventListener('click', handleAdminAuthAction);
+      document.getElementById('warningTabAuthBtn').addEventListener('click', handleAdminAuthAction);
+      document.getElementById('closeAdminLoginModalBtn').addEventListener('click', closeAdminLoginModal);
+      document.getElementById('cancelAdminLoginBtn').addEventListener('click', closeAdminLoginModal);
+      document.getElementById('adminLoginModal').addEventListener('click', (e) => {
+        if (e.target.id === 'adminLoginModal') closeAdminLoginModal();
+      });
+
+      document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.firebaseReady || !auth) {
+          showToast('Firebase 설정을 먼저 완료해 주세요.', 'warn');
+          return;
+        }
+
+        const email = document.getElementById('adminEmailInput').value.trim();
+        const password = document.getElementById('adminPasswordInput').value;
+        const submitBtn = document.getElementById('submitAdminLoginBtn');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '로그인 중...';
+
+        try {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          const allowed = evaluateAdminRole(cred.user);
+          if (!allowed) {
+            await signOut(auth);
+            await signInAnonymously(auth);
+            showToast('지정된 관리자 계정이 아닙니다.', 'error');
+          } else {
+            closeAdminLoginModal();
+            showToast('관리자 모드로 로그인되었습니다! 🔓');
+          }
+        } catch (err) {
+          console.error('관리자 로그인 실패:', err);
+          showToast(`로그인 실패: ${err.message || '이메일 또는 비밀번호를 확인해 주세요.'}`, 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '로그인';
+        }
+      });
+
+      // 원문 보기 모달
+      const rawModal = document.getElementById('rawNoticeModal');
+      document.getElementById('rawNoticeText').textContent = RAW_NOTICE_TEXT;
+
+      document.getElementById('openRawModalBtn').addEventListener('click', () => {
+        rawModal.classList.remove('hidden');
+        rawModal.classList.add('flex');
+      });
+
+      const closeRawModal = () => {
+        rawModal.classList.add('hidden');
+        rawModal.classList.remove('flex');
+      };
+      document.getElementById('closeRawModalBtn').addEventListener('click', closeRawModal);
+      document.getElementById('closeRawModalFooterBtn').addEventListener('click', closeRawModal);
+      rawModal.addEventListener('click', (e) => {
+        if (e.target === rawModal) closeRawModal();
+      });
+
+      document.getElementById('copyRawNoticeBtn').addEventListener('click', () => {
+        copyTextToClipboard(RAW_NOTICE_TEXT);
+      });
+      document.getElementById('modalCopyRawBtn').addEventListener('click', () => {
+        copyTextToClipboard(RAW_NOTICE_TEXT);
+      });
+
+      // 공지 검색 및 초기화
+      const searchInput = document.getElementById('noticeSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery.trim());
+        renderNoticeSections();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderNoticeSections();
+      });
+
+      // 카테고리 필터
+      document.querySelectorAll('.category-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.getAttribute('data-category');
+          document.querySelectorAll('.category-btn').forEach((b) => {
+            const isSelected = b.getAttribute('data-category') === state.selectedCategory;
+            b.className = isSelected
+              ? 'category-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-clover-600 text-white shadow-sm transition'
+              : 'category-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-clover-50 hover:bg-clover-100 text-clover-800 border border-clover-200/80 transition';
+          });
+          renderNoticeSections();
+        });
+      });
+
+      // 공지 체크 초기화 버튼
+      document.getElementById('resetChecksBtn').addEventListener('click', () => {
+        openConfirmModal(
+          '공지 확인 체크 초기화',
+          '공지사항 확인 체크 표시를 모두 해제할까요?',
+          async () => {
+            state.checkedSections = {};
+            updateSummaryStats();
+            renderNoticeSections();
+            await persistCheckedSectionsToFirebase({});
+            showToast('공지 확인 체크가 초기화되었습니다.');
+          }
+        );
+      });
+
+      // 경고 상태 필터
+      document.querySelectorAll('.wfilter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.warningFilter = btn.getAttribute('data-wfilter');
+          document.querySelectorAll('.wfilter-btn').forEach((b) => {
+            const isSelected = b.getAttribute('data-wfilter') === state.warningFilter;
+            if (isSelected) {
+              b.className =
+                'wfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-clover-600 text-white shadow-sm transition';
+            } else {
+              const filterType = b.getAttribute('data-wfilter');
+              if (filterType === 'hasWarning') {
+                b.className =
+                  'wfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition';
+              } else if (filterType === 'banTarget') {
+                b.className =
+                  'wfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-petal-50 hover:bg-petal-100 text-rose-800 border border-petal-200 transition';
+              } else {
+                b.className =
+                  'wfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-clover-50 hover:bg-clover-100 text-clover-800 border border-clover-200/80 transition';
+              }
+            }
+          });
+          renderWarningMembers();
+        });
+      });
+
+      // 경고 검색 및 정렬
+      document.getElementById('warningSearchInput').addEventListener('input', (e) => {
+        state.warningSearch = e.target.value;
+        renderWarningMembers();
+      });
+
+      document.getElementById('warningSortSelect').addEventListener('change', (e) => {
+        state.warningSort = e.target.value;
+        renderWarningMembers();
+      });
+
+      // 새 멤버 경고 등록 모달 (관리자 전용)
+      const addMemberModal = document.getElementById('addMemberModal');
+      const openAddMemberModal = () => {
+        if (!state.isAdmin) {
+          showToast('관리자 로그인 후에만 경고를 등록할 수 있습니다.', 'error');
+          openAdminLoginModal();
+          return;
+        }
+        document.getElementById('newMemberName').value = '';
+        document.getElementById('newMemberCount').value = '1';
+        document.getElementById('newMemberDate').value = getTodayDateString();
+        document.getElementById('newMemberRulePreset').selectedIndex = 0;
+        document.getElementById('newMemberReason').value = '';
+        addMemberModal.classList.remove('hidden');
+        addMemberModal.classList.add('flex');
+      };
+      const closeAddMemberModal = () => {
+        addMemberModal.classList.add('hidden');
+        addMemberModal.classList.remove('flex');
+      };
+
+      document.getElementById('openAddMemberModalBtn').addEventListener('click', openAddMemberModal);
+      document.getElementById('closeAddMemberModalBtn').addEventListener('click', closeAddMemberModal);
+      document.getElementById('cancelAddMemberBtn').addEventListener('click', closeAddMemberModal);
+      addMemberModal.addEventListener('click', (e) => {
+        if (e.target === addMemberModal) closeAddMemberModal();
+      });
+
+      document.getElementById('addMemberForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.isAdmin) {
+          showToast('관리자 로그인 후에만 경고를 저장할 수 있습니다.', 'error');
+          return;
+        }
+
+        const nickname = document.getElementById('newMemberName').value.trim();
+        const addCount = Math.max(0, Number(document.getElementById('newMemberCount').value) || 1);
+        const date = document.getElementById('newMemberDate').value || getTodayDateString();
+        const rule = document.getElementById('newMemberRulePreset').value;
+        const reason = document.getElementById('newMemberReason').value.trim();
+
+        if (!nickname || !reason) {
+          showToast('닉네임과 상세 사유를 입력해 주세요.', 'warn');
+          return;
+        }
+
+        const newLog = {
+          id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          date,
+          rule,
+          reason,
+          delta: addCount,
+        };
+
+        const existingIndex = state.warnings.findIndex(
+          (m) => String(m.nickname).toLowerCase() === nickname.toLowerCase()
+        );
+
+        let nextWarnings;
+        if (existingIndex >= 0) {
+          nextWarnings = state.warnings.map((m, idx) => {
+            if (idx !== existingIndex) return m;
+            return {
+              ...m,
+              count: (Number(m.count) || 0) + addCount,
+              logs: [newLog, ...(Array.isArray(m.logs) ? m.logs : [])],
+            };
+          });
+        } else {
+          const newMember = {
+            id: `mem-${Date.now()}`,
+            nickname,
+            count: addCount,
+            logs: [newLog],
+          };
+          nextWarnings = [newMember, ...state.warnings];
+        }
+
+        const saved = await persistWarningsToFirebase(nextWarnings);
+        if (saved) {
+          closeAddMemberModal();
+          showToast(`'${nickname}' 님의 경고 현황이 저장 및 동기화되었습니다.`);
+        }
+      });
+
+      // 기존 멤버 이력 추가 모달 (관리자 전용)
+      const addLogModal = document.getElementById('addLogModal');
+      const closeAddLogModal = () => {
+        addLogModal.classList.add('hidden');
+        addLogModal.classList.remove('flex');
+      };
+      document.getElementById('closeAddLogModalBtn').addEventListener('click', closeAddLogModal);
+      document.getElementById('cancelAddLogBtn').addEventListener('click', closeAddLogModal);
+      addLogModal.addEventListener('click', (e) => {
+        if (e.target === addLogModal) closeAddLogModal();
+      });
+
+      document.getElementById('addLogForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.isAdmin) {
+          showToast('관리자 로그인 후에만 이력을 저장할 수 있습니다.', 'error');
+          return;
+        }
+
+        const memberId = document.getElementById('logTargetMemberId').value;
+        const delta = Number(document.getElementById('logCountDelta').value) || 0;
+        const date = document.getElementById('logDate').value || getTodayDateString();
+        const rule = document.getElementById('logRule').value.trim() || '규칙 위반';
+        const reason = document.getElementById('logReason').value.trim();
+
+        if (!reason) {
+          showToast('이력 사유를 입력해 주세요.', 'warn');
+          return;
+        }
+
+        const target = state.warnings.find((m) => m.id === memberId);
+        if (!target) return;
+
+        const newLog = {
+          id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          date,
+          rule,
+          reason,
+          delta,
+        };
+
+        const nextWarnings = state.warnings.map((m) => {
+          if (m.id !== memberId) return m;
+          return {
+            ...m,
+            count: Math.max(0, (Number(m.count) || 0) + delta),
+            logs: [newLog, ...(Array.isArray(m.logs) ? m.logs : [])],
+          };
+        });
+
+        const saved = await persistWarningsToFirebase(nextWarnings);
+        if (saved) {
+          closeAddLogModal();
+          showToast(`'${target.nickname}' 님의 경고 이력이 저장 및 동기화되었습니다.`);
+        }
+      });
+    }
+
+    // 앱 시작
+    window.addEventListener('DOMContentLoaded', async () => {
+      bindEvents();
+      switchTab(state.activeTab);
+      updateAdminUI();
+      updateSummaryStats();
+      renderNoticeSections();
+      renderWarningMembers();
+      await initFirebase();
+    });
+  </script>
+</body>
+</html>
